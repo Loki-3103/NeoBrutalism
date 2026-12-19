@@ -33,7 +33,7 @@ h3{font-size:15px}
 .box{background:var(--card);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:14px}
 .hero{background:var(--acc);display:flex;gap:22px;padding:20px;flex-wrap:wrap}
 .photo{width:170px;height:200px;flex:none;border:2px solid var(--ink);background:var(--acc2);overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
 .hero-body{flex:1;min-width:240px}
 .name{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .name span{font:700 20px 'Space Mono',monospace}
@@ -126,13 +126,6 @@ body{padding:0;align-items:stretch;display:block}
 .photo{width:100%;height:240px}
 }
 @media (prefers-reduced-motion:reduce){.btn,.soc,a.box,#home .grid .box,.tl .box,#leadership .box,.chip,.mini a{transition:none}}
-button.photo{padding:0;cursor:pointer;perspective:700px;border:0;background:none;overflow:visible}
-.flip{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.photo .flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.photo .flip .front{object-position:50% 15%}
-.photo .flip .back{transform:rotateY(180deg)}
-.photo[aria-pressed="true"] .flip{transform:rotateY(180deg)}
-@media (hover:hover){button.photo:hover .flip{transform:rotateY(180deg)}}
 .goal{background:var(--side)}
 .goal.film{background:var(--ink);color:var(--win);border-top:10px dashed var(--acc)}
 .prow{flex-wrap:nowrap}
@@ -163,7 +156,7 @@ button.photo{padding:0;cursor:pointer;perspective:700px;border:0;background:none
 .prow{flex-wrap:wrap}
 .pfp{width:88px;height:88px}
 }
-@media (prefers-reduced-motion:reduce){.flip{transition:none}.hang{animation:none}}
+@media (prefers-reduced-motion:reduce){.hang{animation:none}}
 </style>
 </head>
 <body>
@@ -212,7 +205,7 @@ button.photo{padding:0;cursor:pointer;perspective:700px;border:0;background:none
 <section class="panel" id="home">
 <h1>Hello, I'm Loki</h1>
 <div class="box hero">
-<button class="photo" type="button" aria-label="Flip photo" aria-pressed="false"><span class="flip"><img class="front" src="img/photo.webp" alt="Low-poly portrait of Logesh" width="640" height="756"><img class="back" src="img/photo-real.jpg" alt="Photo of Logesh"></span></button>
+<div class="photo"><img src="img/photo.webp" alt="Low-poly portrait of Logesh" width="640" height="756"></div>
 <div class="hero-body">
 <div class="name"><span>Logesh T</span>
 <div class="mini">
@@ -388,8 +381,6 @@ status.textContent=ok?'Email copied to clipboard':'Could not copy the email';
 clearTimeout(timer);
 timer=setTimeout(()=>{label.textContent='Copy';icon.setAttribute('href','#b-copy');status.textContent=''},1800);
 }
-const ph=document.querySelector('button.photo');
-ph.addEventListener('click',()=>ph.setAttribute('aria-pressed',ph.getAttribute('aria-pressed')!=='true'));
 copyBtn.addEventListener('click',()=>{
 if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(MAIL).then(()=>done(true),()=>done(fallbackCopy()))}
 else done(fallbackCopy());
